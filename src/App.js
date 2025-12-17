@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/login";
+import Register from "./pages/register";
+import Account from "./pages/account";
+import ProtectedRoute from "./components/Protectedroute";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+export default function App() {
+const [user, setUser] = useState(null);
+
+
+return (
+<Router>
+<Routes>
+<Route path="/" element={user ? <Navigate to="/account" /> : <Login onLogin={setUser} />} />
+<Route path="/register" element={<Register onRegister={setUser} />} />
+<Route
+path="/account"
+element={
+<ProtectedRoute user={user}>
+<Account user={user} onUpdate={setUser} />
+</ProtectedRoute>
 }
-
-export default App;
+/>
+</Routes>
+</Router>
+);
+}
